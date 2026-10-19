@@ -1,4 +1,4 @@
-package dev.alnoer.drivenext
+package dev.bogda.drivenext
 
 import android.os.Bundle
 import android.view.View
@@ -8,7 +8,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
-import dev.alnoer.drivenext.databinding.ActivityMainBinding
+import dev.bogda.drivenext.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

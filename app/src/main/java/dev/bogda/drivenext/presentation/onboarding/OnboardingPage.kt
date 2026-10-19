@@ -1,4 +1,4 @@
-package dev.alnoer.drivenext.presentation.onboarding
+package dev.bogda.drivenext.presentation.onboarding
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes

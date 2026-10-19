@@ -1,7 +1,7 @@
-package dev.alnoer.drivenext
+package dev.bogda.drivenext
 
 import android.app.Application
-import dev.alnoer.drivenext.di.AppContainer
+import dev.bogda.drivenext.di.AppContainer
 
 class DriveNextApplication : Application() {
     lateinit var container: AppContainer

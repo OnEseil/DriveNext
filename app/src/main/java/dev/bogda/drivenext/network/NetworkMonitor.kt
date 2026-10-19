@@ -1,4 +1,4 @@
-package dev.alnoer.drivenext.network
+package dev.bogda.drivenext.network
 
 import android.content.Context
 import android.content.Context.CONNECTIVITY_SERVICE

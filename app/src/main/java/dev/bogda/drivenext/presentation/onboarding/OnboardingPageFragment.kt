@@ -1,11 +1,11 @@
-package dev.alnoer.drivenext.presentation.onboarding
+package dev.bogda.drivenext.presentation.onboarding
 
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import dev.alnoer.drivenext.databinding.FragmentOnboardingPageBinding
+import dev.bogda.drivenext.databinding.FragmentOnboardingPageBinding
 
 class OnboardingPageFragment : Fragment() {
     private var _binding: FragmentOnboardingPageBinding? = null
