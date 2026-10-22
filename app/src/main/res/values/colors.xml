@@ -3,6 +3,17 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="dark_purple">#2A1246</color>
+    <color name="text_heading">#25232A</color>
+    <color name="text_primary">#50505A</color>
+    <color name="text_secondary">#80869A</color>
+    <color name="outline">#CDD2DF</color>
+    <color name="disabled">#B8B6BF</color>
+    <color name="google_blue">#4285F4</color>
+    <color name="calendar_action_text">#6750A4</color>
+    <color name="home_header_background">#F9F5FF</color>
+    <color name="text_muted">#C8CED8</color>
+    <color name="card_border">#16131A</color>
+    <color name="bottom_navigation_inactive">#17131C</color>
     <color name="brand_primary">@color/dark_purple</color>
     <color name="brand_on_primary">@color/white</color>
     <color name="splash_background">@color/white</color>

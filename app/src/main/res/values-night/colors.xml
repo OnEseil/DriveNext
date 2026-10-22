@@ -1,5 +1,5 @@
 <resources>
-    <color name="brand_primary">#D0BCFF</color>
-    <color name="brand_on_primary">#2A1246</color>
-    <color name="splash_background">#141218</color>
+    <color name="brand_primary">@color/dark_purple</color>
+    <color name="brand_on_primary">@color/white</color>
+    <color name="splash_background">@color/white</color>
 </resources>
