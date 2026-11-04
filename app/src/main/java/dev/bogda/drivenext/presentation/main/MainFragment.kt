@@ -1,0 +1,62 @@
+package dev.bogda.drivenext.presentation.main
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.navOptions
+import dev.bogda.drivenext.R
+import dev.bogda.drivenext.databinding.FragmentMainBinding
+
+class MainFragment : Fragment() {
+    private var _binding: FragmentMainBinding? = null
+    private val binding get() = requireNotNull(_binding)
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentMainBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val navHost = childFragmentManager.findFragmentById(R.id.main_nav_host) as NavHostFragment
+        val navController = navHost.navController
+
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            openRootDestination(item.itemId, navController)
+            true
+        }
+
+        binding.bottomNavigation.setOnItemReselectedListener { item ->
+            openRootDestination(item.itemId, navController)
+        }
+    }
+
+    private fun openRootDestination(
+        destinationId: Int,
+        navController: androidx.navigation.NavController
+    ) {
+        if (destinationId == R.id.home_fragment) {
+            navController.popBackStack(R.id.home_fragment, false)
+            return
+        }
+
+        navController.popBackStack(R.id.home_fragment, false)
+        navController.navigate(
+            destinationId,
+            null,
+            navOptions { launchSingleTop = true }
+        )
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

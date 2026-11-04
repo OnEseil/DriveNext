@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/home_fragment">
+
+    <fragment
+        android:id="@+id/home_fragment"
+        android:name="dev.bogda.drivenext.presentation.main.home.HomeFragment">
+        <action android:id="@+id/home_to_search_loading" app:destination="@id/search_loading_fragment" />
+        <action android:id="@+id/home_to_rental" app:destination="@id/rental_fragment" />
+        <action android:id="@+id/home_to_details" app:destination="@id/details_fragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/search_loading_fragment"
+        android:name="dev.bogda.drivenext.presentation.main.search.SearchLoadingFragment">
+        <argument android:name="query" app:argType="string" />
+        <action
+            android:id="@+id/search_loading_to_results"
+            app:destination="@id/search_results_fragment"
+            app:popUpTo="@id/search_loading_fragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/search_results_fragment"
+        android:name="dev.bogda.drivenext.presentation.main.search.SearchResultsFragment">
+        <argument android:name="query" app:argType="string" />
+        <action android:id="@+id/search_results_to_rental" app:destination="@id/rental_fragment" />
+        <action android:id="@+id/search_results_to_details" app:destination="@id/details_fragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/settings_fragment"
+        android:name="dev.bogda.drivenext.presentation.main.settings.SettingsFragment">
+        <action android:id="@+id/settings_to_profile" app:destination="@id/profile_fragment" />
+        <action android:id="@+id/settings_to_connect_car" app:destination="@id/connect_car_fragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profile_fragment"
+        android:name="dev.bogda.drivenext.presentation.main.profile.ProfileFragment" />
+
+    <fragment
+        android:id="@+id/bookings_fragment"
+        android:name="dev.bogda.drivenext.presentation.main.placeholder.PlaceholderFragment">
+        <argument android:name="title" android:defaultValue="@string/placeholder_bookings" app:argType="reference" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/connect_car_fragment"
+        android:name="dev.bogda.drivenext.presentation.main.placeholder.PlaceholderFragment">
+        <argument android:name="title" android:defaultValue="@string/placeholder_connect_car" app:argType="reference" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/rental_fragment"
+        android:name="dev.bogda.drivenext.presentation.main.placeholder.PlaceholderFragment">
+        <argument android:name="title" android:defaultValue="@string/placeholder_rental" app:argType="reference" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/details_fragment"
+        android:name="dev.bogda.drivenext.presentation.main.placeholder.PlaceholderFragment">
+        <argument android:name="title" android:defaultValue="@string/placeholder_details" app:argType="reference" />
+    </fragment>
+
+</navigation>
