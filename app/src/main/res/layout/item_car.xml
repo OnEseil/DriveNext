@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="246dp"
+    android:layout_marginHorizontal="24dp"
+    android:layout_marginVertical="8dp"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="7dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/card_border"
+    app:strokeWidth="2dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/textModel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_heading"
+            android:textSize="16sp"
+            android:textFontWeight="600"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textBrand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/text_muted"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textModel" />
+
+        <TextView
+            android:id="@+id/textPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/text_heading"
+            android:textSize="15sp"
+            android:textFontWeight="600"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textBrand" />
+
+        <TextView
+            android:id="@+id/textPerDay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:text="@string/per_day"
+            android:textColor="@color/text_muted"
+            android:textSize="13sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/textPrice"
+            app:layout_constraintStart_toEndOf="@id/textPrice" />
+
+        <ImageView
+            android:id="@+id/imageCar"
+            android:layout_width="170dp"
+            android:layout_height="96dp"
+            android:contentDescription="@string/car_details"
+            android:scaleType="centerInside"
+            android:src="@drawable/car_s500"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/iconTransmission"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginTop="18dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_transmission"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textPrice" />
+
+        <TextView
+            android:id="@+id/textTransmission"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            app:layout_constraintBottom_toBottomOf="@id/iconTransmission"
+            app:layout_constraintStart_toEndOf="@id/iconTransmission"
+            app:layout_constraintTop_toTopOf="@id/iconTransmission" />
+
+        <ImageView
+            android:id="@+id/iconFuel"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="18dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_fuel"
+            app:layout_constraintStart_toEndOf="@id/textTransmission"
+            app:layout_constraintTop_toTopOf="@id/iconTransmission" />
+
+        <TextView
+            android:id="@+id/textFuel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            app:layout_constraintBottom_toBottomOf="@id/iconFuel"
+            app:layout_constraintStart_toEndOf="@id/iconFuel"
+            app:layout_constraintTop_toTopOf="@id/iconFuel" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonBook"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:minWidth="0dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:singleLine="true"
+            android:text="@string/book_car"
+            android:textAllCaps="false"
+            android:textSize="13sp"
+            app:cornerRadius="7dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/buttonDetails"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonDetails"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:minWidth="0dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:singleLine="true"
+            android:text="@string/car_details"
+            android:textAllCaps="false"
+            android:textColor="@color/text_heading"
+            android:textSize="14sp"
+            app:cornerRadius="7dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/buttonBook"
+            app:strokeColor="@color/dark_purple" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
