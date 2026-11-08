@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:gravity="center"
+        android:text="@string/profile_title"
+        android:textColor="@color/text_heading"
+        android:textSize="18sp"
+        android:textFontWeight="600"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <FrameLayout
+        android:id="@+id/avatarContainer"
+        android:layout_width="104dp"
+        android:layout_height="104dp"
+        android:layout_marginTop="14dp"
+        android:contentDescription="@string/profile_photo_change"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/avatar"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="top|start"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_profile_placeholder"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.DriveNext.Circle"
+            app:strokeColor="@color/dark_purple"
+            app:strokeWidth="2dp" />
+
+        <TextView
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_gravity="bottom|end"
+            android:background="@drawable/bg_profile_plus"
+            android:gravity="center"
+            android:text="@string/profile_photo_add_symbol"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/profileName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/text_heading"
+        android:textSize="20sp"
+        android:textFontWeight="700"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/avatarContainer" />
+
+    <TextView
+        android:id="@+id/joined"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="@string/profile_joined"
+        android:textColor="@color/text_heading"
+        android:textFontWeight="500"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/profileName" />
+
+    <LinearLayout
+        android:id="@+id/profileInfo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/joined">
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="68dp"
+            android:gravity="center_vertical" android:orientation="vertical" android:paddingHorizontal="24dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/email_label" android:textColor="@color/text_heading" android:textFontWeight="600" android:textSize="14sp" />
+            <TextView android:id="@+id/profileEmail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/text_heading" android:textFontWeight="600" android:textSize="14sp" />
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/outline" />
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="68dp"
+            android:gravity="center_vertical" android:orientation="vertical" android:paddingHorizontal="24dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/password_label" android:textColor="@color/text_heading" android:textFontWeight="600" android:textSize="14sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/profile_change_password" android:textColor="@color/dark_purple" android:textFontWeight="500" android:textSize="14sp" />
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/outline" />
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="68dp"
+            android:gravity="center_vertical" android:orientation="vertical" android:paddingHorizontal="24dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gender_label" android:textColor="@color/text_heading" android:textFontWeight="600" android:textSize="14sp" />
+            <TextView android:id="@+id/profileGender" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/text_heading" android:textFontWeight="500" android:textSize="14sp" />
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/outline" />
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="68dp"
+            android:gravity="center_vertical" android:orientation="vertical" android:paddingHorizontal="24dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/profile_provider" android:textColor="@color/text_heading" android:textFontWeight="600" android:textSize="14sp" />
+            <TextView android:id="@+id/profileProvider" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textColor="@color/text_heading" android:textFontWeight="500" android:textSize="14sp" />
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/outline" />
+
+        <TextView
+            android:id="@+id/buttonLogout"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="24dp"
+            android:text="@string/profile_logout"
+            android:textColor="@color/text_heading"
+            android:textFontWeight="600"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
