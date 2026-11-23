@@ -7,16 +7,31 @@ import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
 
 object SupabaseClientProvider {
-    val client: SupabaseClient by lazy {
-        check(BuildConfig.SUPABASE_URL.isNotBlank()) { "SUPABASE_URL is not configured" }
-        check(BuildConfig.SUPABASE_PUBLISHABLE_KEY.isNotBlank()) {
-            "SUPABASE_PUBLISHABLE_KEY is not configured"
+    private val supabaseUrl: String
+        get() = BuildConfig.SUPABASE_URL.also {
+            check(it.isNotBlank()) { "SUPABASE_URL is not configured" }
         }
+
+    private val publishableKey: String
+        get() = BuildConfig.SUPABASE_PUBLISHABLE_KEY.also {
+            check(it.isNotBlank()) { "SUPABASE_PUBLISHABLE_KEY is not configured" }
+        }
+
+    val client: SupabaseClient by lazy {
         createSupabaseClient(
-            supabaseUrl = BuildConfig.SUPABASE_URL,
-            supabaseKey = BuildConfig.SUPABASE_PUBLISHABLE_KEY
+            supabaseUrl = supabaseUrl,
+            supabaseKey = publishableKey
         ) {
             install(Auth)
+            install(Postgrest)
+        }
+    }
+
+    val publicClient: SupabaseClient by lazy {
+        createSupabaseClient(
+            supabaseUrl = supabaseUrl,
+            supabaseKey = publishableKey
+        ) {
             install(Postgrest)
         }
     }
