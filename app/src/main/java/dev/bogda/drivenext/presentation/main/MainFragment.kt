@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
@@ -43,12 +44,23 @@ class MainFragment : Fragment() {
 
         destinationChangedListener = NavController.OnDestinationChangedListener { _, destination, _ ->
             val menuItemId = when (destination.id) {
-                R.id.bookings_fragment -> R.id.bookings_fragment
+                R.id.favorites_fragment -> R.id.favorites_fragment
+                R.id.details_fragment -> if (navController.previousBackStackEntry?.destination?.id ==
+                    R.id.favorites_fragment
+                ) R.id.favorites_fragment else R.id.home_fragment
+                R.id.bookings_fragment,
+                R.id.booking_details_fragment,
                 R.id.settings_fragment,
                 R.id.profile_fragment,
                 R.id.connect_car_fragment -> R.id.settings_fragment
                 else -> R.id.home_fragment
             }
+            binding.bottomNavigation.isVisible = destination.id !in setOf(
+                R.id.rental_fragment,
+                R.id.rental_success_fragment,
+                R.id.bookings_fragment,
+                R.id.booking_details_fragment
+            )
             binding.bottomNavigation.menu.findItem(menuItemId).isChecked = true
         }.also(navController::addOnDestinationChangedListener)
     }

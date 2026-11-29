@@ -12,6 +12,7 @@ import dev.bogda.drivenext.R
 import dev.bogda.drivenext.databinding.FragmentSearchResultsBinding
 import dev.bogda.drivenext.extensions.appContainer
 import dev.bogda.drivenext.presentation.main.home.CarAdapter
+import dev.bogda.drivenext.presentation.main.rental.navigationArguments
 import kotlinx.coroutines.launch
 
 class SearchResultsFragment : Fragment() {
@@ -28,8 +29,8 @@ class SearchResultsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         carAdapter = CarAdapter(
-            onBook = { findNavController().navigate(R.id.search_results_to_rental) },
-            onDetails = { findNavController().navigate(R.id.search_results_to_details) }
+            onBook = { findNavController().navigate(R.id.search_results_to_rental, it.navigationArguments()) },
+            onDetails = { findNavController().navigate(R.id.search_results_to_details, it.navigationArguments()) }
         )
         binding.carList.adapter = carAdapter
         binding.buttonBack.setOnClickListener { findNavController().navigateUp() }

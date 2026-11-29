@@ -13,6 +13,13 @@ class SupabaseCarRepository(
 ) : CarRepository {
     override suspend fun getCars(): List<Car> = loadAvailableCars()
 
+    override suspend fun getCar(id: Int): Car? =
+        supabase.from(CARS_TABLE)
+            .select { filter { eq("id", id) } }
+            .decodeList<JsonObject>()
+            .firstOrNull()
+            ?.let(::toCar)
+
     override suspend fun searchCars(query: String): List<Car> {
         val normalizedQuery = query.trim()
         if (normalizedQuery.isEmpty()) return loadAvailableCars()
@@ -44,7 +51,9 @@ class SupabaseCarRepository(
         brand = row["brand"]?.jsonPrimitive?.contentOrNull.orEmpty(),
         pricePerDay = row["price_per_day"]?.jsonPrimitive?.doubleOrNull?.toInt() ?: 0,
         transmission = row["transmission"]?.jsonPrimitive?.contentOrNull.orEmpty(),
-        fuel = row["fuel_type"]?.jsonPrimitive?.contentOrNull.orEmpty()
+        fuel = row["fuel_type"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+        address = row["address"]?.jsonPrimitive?.contentOrNull,
+        description = row["description"]?.jsonPrimitive?.contentOrNull
     )
 
     private companion object {

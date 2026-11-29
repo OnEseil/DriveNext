@@ -6,5 +6,9 @@ data class Car(
     val brand: String,
     val pricePerDay: Int,
     val transmission: String,
-    val fuel: String
-)
+    val fuel: String,
+    val address: String? = null,
+    val description: String? = null
+) {
+    val fullName: String get() = listOf(brand, model).filter(String::isNotBlank).joinToString(" ")
+}

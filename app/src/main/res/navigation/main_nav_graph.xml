@@ -44,9 +44,19 @@
 
     <fragment
         android:id="@+id/bookings_fragment"
-        android:name="dev.bogda.drivenext.presentation.main.placeholder.PlaceholderFragment">
-        <argument android:name="title" android:defaultValue="@string/placeholder_bookings" app:argType="reference" />
+        android:name="dev.bogda.drivenext.presentation.main.rental.BookingsFragment">
+        <action android:id="@+id/bookings_to_booking_details" app:destination="@id/booking_details_fragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/booking_details_fragment"
+        android:name="dev.bogda.drivenext.presentation.main.rental.BookingDetailsFragment">
+        <argument android:name="bookingId" app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/favorites_fragment"
+        android:name="dev.bogda.drivenext.presentation.main.rental.FavoritesFragment" />
 
     <fragment
         android:id="@+id/connect_car_fragment"
@@ -56,14 +66,22 @@
 
     <fragment
         android:id="@+id/rental_fragment"
-        android:name="dev.bogda.drivenext.presentation.main.placeholder.PlaceholderFragment">
-        <argument android:name="title" android:defaultValue="@string/placeholder_rental" app:argType="reference" />
+        android:name="dev.bogda.drivenext.presentation.main.rental.RentalCheckoutFragment">
+        <argument android:name="carId" app:argType="integer" />
+        <action
+            android:id="@+id/rental_to_success"
+            app:destination="@id/rental_success_fragment"
+            app:popUpTo="@id/home_fragment" />
     </fragment>
 
     <fragment
+        android:id="@+id/rental_success_fragment"
+        android:name="dev.bogda.drivenext.presentation.main.rental.RentalSuccessFragment" />
+
+    <fragment
         android:id="@+id/details_fragment"
-        android:name="dev.bogda.drivenext.presentation.main.placeholder.PlaceholderFragment">
-        <argument android:name="title" android:defaultValue="@string/placeholder_details" app:argType="reference" />
+        android:name="dev.bogda.drivenext.presentation.main.rental.CarDetailsFragment">
+        <argument android:name="carId" app:argType="integer" />
     </fragment>
 
 </navigation>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_flow_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:id="@+id/content"
+            android:fillViewport="true"
+            android:visibility="gone">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="18dp">
+                <include
+                    android:id="@+id/car"
+                    layout="@layout/view_rental_car"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <Space android:layout_width="1dp" android:layout_height="12dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/start"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:text="@string/rental_start"
+                    android:textColor="@color/text_heading"
+                    android:textAllCaps="false"
+                    android:gravity="start|center_vertical"
+                    app:cornerRadius="8dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/end"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:text="@string/rental_end"
+                    android:textColor="@color/text_heading"
+                    android:textAllCaps="false"
+                    android:gravity="start|center_vertical"
+                    app:cornerRadius="8dp" />
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@color/outline" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.DriveNext.Flow.Body"
+                    android:text="@string/rental_address" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/address"
+                    android:textAppearance="@style/TextAppearance.DriveNext.Flow.Body"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_heading" />
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@color/outline" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:id="@+id/quote" />
+                <Space android:layout_width="1dp" android:layout_height="8dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:id="@+id/totals"
+                    android:padding="10dp"
+                    android:background="@drawable/bg_flow_panel" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_gravity="center" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:id="@+id/errorGroup"
+            android:layout_gravity="center"
+            android:paddingHorizontal="24dp"
+            android:visibility="gone">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.DriveNext.Flow.Body"
+                android:text="@string/rental_load_error"
+                android:layout_gravity="center"
+                android:gravity="center" />
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/retry"
+                style="@style/Widget.DriveNext.Flow.Button"
+                android:text="@string/retry" />
+        </LinearLayout>
+    </FrameLayout>
+    <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/continueButton"
+        style="@style/Widget.DriveNext.Flow.Button"
+        android:text="@string/rental_continue"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginVertical="12dp"
+        android:visibility="gone" />
+</LinearLayout>

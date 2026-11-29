@@ -16,6 +16,7 @@ import androidx.navigation.fragment.findNavController
 import dev.bogda.drivenext.R
 import dev.bogda.drivenext.databinding.FragmentHomeBinding
 import dev.bogda.drivenext.extensions.appContainer
+import dev.bogda.drivenext.presentation.main.rental.navigationArguments
 import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment() {
@@ -31,8 +32,8 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         carAdapter = CarAdapter(
-            onBook = { findNavController().navigate(R.id.home_to_rental) },
-            onDetails = { findNavController().navigate(R.id.home_to_details) }
+            onBook = { findNavController().navigate(R.id.home_to_rental, it.navigationArguments()) },
+            onDetails = { findNavController().navigate(R.id.home_to_details, it.navigationArguments()) }
         )
         binding.carList.adapter = carAdapter
         binding.searchView.setIconifiedByDefault(false)

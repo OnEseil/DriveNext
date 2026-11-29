@@ -1,0 +1,18 @@
+<resources>
+    <style name="TextAppearance.DriveNext.Flow.Body" parent="TextAppearance.DriveNext.BodyMedium">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="TextAppearance.DriveNext.Flow.Heading" parent="TextAppearance.DriveNext.Flow.Body">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/text_heading</item>
+        <item name="android:textFontWeight">650</item>
+    </style>
+    <style name="TextAppearance.DriveNext.Flow.Title" parent="TextAppearance.DriveNext.Flow.Heading">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textFontWeight">700</item>
+    </style>
+    <style name="Widget.DriveNext.Flow.Button" parent="Widget.DriveNext.Button">
+        <item name="android:textFontWeight">600</item>
+    </style>
+</resources>
