@@ -1,0 +1,43 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_flow_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="4dp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="18dp">
+            <TextView
+                style="@style/HostLabel"
+                android:text="@string/host_location" />
+            <EditText
+                android:id="@+id/address"
+                android:importantForAutofill="no"
+                style="@style/HostInput"
+                android:imeOptions="actionDone"
+                android:minHeight="38dp"
+                android:hint="@string/host_address"
+                android:inputType="textPostalAddress|textCapWords" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/action"
+        style="@style/HostButton"
+        android:enabled="false"
+        android:text="@string/next" />
+</LinearLayout>

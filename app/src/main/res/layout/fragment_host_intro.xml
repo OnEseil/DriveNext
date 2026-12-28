@@ -1,0 +1,136 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_flow_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="4dp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="18dp">
+            <TextView
+                style="@style/HostLabel"
+                android:text="@string/host_intro" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_flow_panel"
+                android:gravity="center_vertical"
+                android:paddingVertical="12dp"
+                android:paddingEnd="14dp"
+                android:paddingStart="20dp">
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_host_gear" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        style="@style/HostLabel"
+                        android:text="@string/host_how"
+                        android:textColor="@color/black"
+                        android:textFontWeight="600"
+                        android:textSize="16sp" />
+                    <TextView
+                        style="@style/HostLabel"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/host_how_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_flow_panel"
+                android:gravity="center_vertical"
+                android:paddingVertical="12dp"
+                android:paddingEnd="14dp"
+                android:paddingStart="20dp">
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_host_shield" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        style="@style/HostLabel"
+                        android:text="@string/host_insurance"
+                        android:textColor="@color/black"
+                        android:textFontWeight="600"
+                        android:textSize="16sp" />
+                    <TextView
+                        style="@style/HostLabel"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/host_insurance_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_flow_panel"
+                android:gravity="center_vertical"
+                android:paddingVertical="12dp"
+                android:paddingEnd="14dp"
+                android:paddingStart="20dp">
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_host_support" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        style="@style/HostLabel"
+                        android:text="@string/host_support"
+                        android:textColor="@color/black"
+                        android:textFontWeight="600"
+                        android:textSize="16sp" />
+                    <TextView
+                        style="@style/HostLabel"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/host_support_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/action"
+        style="@style/HostButton"
+        android:text="@string/host_start" />
+</LinearLayout>

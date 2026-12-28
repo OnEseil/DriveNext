@@ -55,7 +55,9 @@ class MainFragment : Fragment() {
                 R.id.connect_car_fragment -> R.id.settings_fragment
                 else -> R.id.home_fragment
             }
-            binding.bottomNavigation.isVisible = destination.id !in setOf(
+            val inHostFlow = destination.parent?.id == R.id.host_graph
+            binding.bottomNavigation.isVisible = !inHostFlow && destination.id !in setOf(
+                R.id.host_success_fragment,
                 R.id.rental_fragment,
                 R.id.rental_success_fragment,
                 R.id.bookings_fragment,

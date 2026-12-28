@@ -35,7 +35,7 @@
         android:id="@+id/settings_fragment"
         android:name="dev.bogda.drivenext.presentation.main.settings.SettingsFragment">
         <action android:id="@+id/settings_to_profile" app:destination="@id/profile_fragment" />
-        <action android:id="@+id/settings_to_connect_car" app:destination="@id/connect_car_fragment" />
+        <action android:id="@+id/settings_to_connect_car" app:destination="@id/host_graph" />
     </fragment>
 
     <fragment
@@ -58,11 +58,33 @@
         android:id="@+id/favorites_fragment"
         android:name="dev.bogda.drivenext.presentation.main.rental.FavoritesFragment" />
 
+    <navigation
+        android:id="@+id/host_graph"
+        app:startDestination="@id/connect_car_fragment">
+        <fragment
+            android:id="@+id/connect_car_fragment"
+            android:name="dev.bogda.drivenext.presentation.main.host.HostIntroFragment" />
+        <fragment
+            android:id="@+id/host_address_fragment"
+            android:name="dev.bogda.drivenext.presentation.main.host.HostAddressFragment" />
+        <fragment
+            android:id="@+id/host_form_fragment"
+            android:name="dev.bogda.drivenext.presentation.main.host.HostFormFragment">
+            <argument android:name="address" app:argType="string" />
+        </fragment>
+        <fragment
+            android:id="@+id/host_photos_fragment"
+            android:name="dev.bogda.drivenext.presentation.main.host.HostPhotosFragment">
+            <action
+                android:id="@+id/host_to_success"
+                app:destination="@id/host_success_fragment"
+                app:popUpTo="@id/home_fragment" />
+        </fragment>
+    </navigation>
+
     <fragment
-        android:id="@+id/connect_car_fragment"
-        android:name="dev.bogda.drivenext.presentation.main.placeholder.PlaceholderFragment">
-        <argument android:name="title" android:defaultValue="@string/placeholder_connect_car" app:argType="reference" />
-    </fragment>
+        android:id="@+id/host_success_fragment"
+        android:name="dev.bogda.drivenext.presentation.main.host.HostSuccessFragment" />
 
     <fragment
         android:id="@+id/rental_fragment"

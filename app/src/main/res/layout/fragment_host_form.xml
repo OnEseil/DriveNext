@@ -1,0 +1,95 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <include
+        android:id="@+id/header"
+        layout="@layout/view_flow_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="4dp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="18dp">
+            <TextView
+                style="@style/HostLabel"
+                android:text="@string/host_year_label" />
+            <EditText
+                android:id="@+id/year"
+                android:importantForAutofill="no"
+                style="@style/HostInput"
+                android:hint="@string/host_year"
+                android:inputType="number" />
+
+            <TextView
+                style="@style/HostLabel"
+                android:layout_marginTop="16dp"
+                android:text="@string/host_brand_label" />
+            <EditText
+                android:id="@+id/brand"
+                android:importantForAutofill="no"
+                style="@style/HostInput"
+                android:hint="@string/host_brand"
+                android:inputType="textCapWords" />
+
+            <TextView
+                style="@style/HostLabel"
+                android:layout_marginTop="16dp"
+                android:text="@string/host_model" />
+            <EditText
+                android:id="@+id/model"
+                android:importantForAutofill="no"
+                style="@style/HostInput"
+                android:hint="@string/host_model"
+                android:inputType="textCapWords" />
+
+            <Spinner
+                android:id="@+id/transmission"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_host_input"
+                android:popupBackground="@color/white"
+                android:spinnerMode="dropdown" />
+
+            <EditText
+                android:id="@+id/mileage"
+                android:importantForAutofill="no"
+                style="@style/HostInput"
+                android:layout_marginTop="16dp"
+                android:hint="@string/host_mileage"
+                android:inputType="number" />
+
+            <TextView
+                style="@style/HostLabel"
+                android:layout_marginTop="16dp"
+                android:text="@string/host_description_label" />
+            <EditText
+                android:id="@+id/description"
+                android:importantForAutofill="no"
+                style="@style/HostInput"
+                android:gravity="top|start"
+                android:lineSpacingExtra="4dp"
+                android:minLines="6"
+                android:minHeight="164dp"
+                android:hint="@string/host_description"
+                android:inputType="textMultiLine|textCapSentences" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/action"
+        style="@style/HostButton"
+        android:enabled="false"
+        android:text="@string/host_send" />
+</LinearLayout>

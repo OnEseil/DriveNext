@@ -1,0 +1,40 @@
+<resources>
+    <string name="host_title">Стать арендодателем</string>
+    <string name="host_intro">Узнайте, что включает в себя становление арендодателем в приложении. Присоединяйтесь к тысячам владельцев, зарабатывающих в приложении.</string>
+    <string name="host_how">Как это работает</string>
+    <string name="host_how_text">Размещение бесплатное, вы можете устанавливать свои цены, доступность и правила. Получение и возврат автомобиля просты, а оплата производится быстро после каждой поездки.</string>
+    <string name="host_insurance">Политика страхования</string>
+    <string name="host_insurance_text">Доступны различные уровни защиты автомобиля на случай непредвиденных ситуаций.</string>
+    <string name="host_support">Мы поддержим вас</string>
+    <string name="host_support_text">От проверки арендаторов до поддержки клиентов – вы всегда можете делиться своим автомобилем с уверенностью.</string>
+    <string name="host_start">Начать</string>
+    <string name="host_add">Добавление автомобиля</string>
+    <string name="host_location">Где расположен ваш автомобиль?</string>
+    <string name="host_address">Введите адрес</string>
+    <string name="host_year_label">Год выпуска</string>
+    <string name="host_year">Год</string>
+    <string name="host_brand_label">Марка автомобиля</string>
+    <string name="host_brand">Марка</string>
+    <string name="host_model">Модель</string>
+    <string name="host_transmission">Трансмиссия</string>
+    <string-array name="host_transmissions">
+        <item>@string/host_transmission</item>
+        <item>Механическая</item>
+        <item>Автоматическая</item>
+        <item>Роботизированная</item>
+        <item>Вариатор</item>
+    </string-array>
+    <string name="host_mileage">Пробег</string>
+    <string name="host_description_label">Добавьте описание</string>
+    <string name="host_description">Пожалуйста, добавьте дополнительную информацию о вашем автомобиле, которая может быть интересна арендатору. Например, о внутреннем оформлении, мощности и других особенностях вашего автомобиля.</string>
+    <string name="host_send">Отправить</string>
+    <string name="host_photos">Добавление фотографий</string>
+    <string name="host_more">Сделать ещё один снимок?</string>
+    <string name="host_take">Снять</string>
+    <string name="host_done">Готово</string>
+    <string name="host_success">Ваш автомобиль добавлен</string>
+    <string name="host_approved">Поздравляем! Ваш автомобиль одобрен</string>
+    <string name="host_home">На главную</string>
+    <string name="host_save_error">Не удалось сохранить данные автомобиля.</string>
+    <string name="host_photo_error">Не удалось загрузить фото.</string>
+</resources>

@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path
+        name="car_camera"
+        path="car_camera/" />
     <files-path
         name="registration_photos"
         path="registration_photos/" />
