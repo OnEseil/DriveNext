@@ -24,6 +24,7 @@ import dev.bogda.drivenext.extensions.appContainer
 import dev.bogda.drivenext.presentation.main.showProfileImage
 import kotlinx.coroutines.launch
 import java.io.File
+import java.time.LocalDate
 
 class ProfileFragment : Fragment() {
     private var _binding: FragmentProfileBinding? = null
@@ -62,6 +63,11 @@ class ProfileFragment : Fragment() {
         credentialManager = CredentialManager.create(requireContext())
         binding.avatarContainer.setOnClickListener { showPhotoSourceDialog() }
         binding.buttonLogout.setOnClickListener { logout() }
+        val currentDate = LocalDate.now()
+        val joinedMonth = resources.getStringArray(R.array.profile_joined_months)[
+            currentDate.monthValue - 1
+        ]
+        binding.joined.text = getString(R.string.profile_joined, joinedMonth, currentDate.year)
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -71,9 +77,7 @@ class ProfileFragment : Fragment() {
                         getString(R.string.profile_fallback_name)
                     }
                     binding.profileEmail.text = profile.email.ifBlank { "—" }
-                    binding.profileGender.text = profile.gender.ifBlank {
-                        getString(R.string.gender_not_set)
-                    }
+                    binding.profileGender.text = displayGender(profile.gender)
                     binding.profileProvider.text = profile.authProvider.ifBlank {
                         getString(R.string.provider_not_set)
                     }
@@ -101,6 +105,13 @@ class ProfileFragment : Fragment() {
                 }
             }
             .show()
+    }
+
+    private fun displayGender(gender: String): String = when {
+        gender.equals("male", ignoreCase = true) -> getString(R.string.gender_male)
+        gender.equals("female", ignoreCase = true) -> getString(R.string.gender_female)
+        gender.isBlank() -> getString(R.string.gender_not_set)
+        else -> gender
     }
 
     private fun openCamera() {

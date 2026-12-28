@@ -104,7 +104,21 @@
     <string name="settings_invite">Пригласи друга</string>
     <string name="profile_title">Профиль</string>
     <string name="profile_fallback_name">Пользователь</string>
-    <string name="profile_joined">Присоединился в июле 2024</string>
+    <string name="profile_joined">Присоединился в %1$s %2$d</string>
+    <string-array name="profile_joined_months">
+        <item>январе</item>
+        <item>феврале</item>
+        <item>марте</item>
+        <item>апреле</item>
+        <item>мае</item>
+        <item>июне</item>
+        <item>июле</item>
+        <item>августе</item>
+        <item>сентябре</item>
+        <item>октябре</item>
+        <item>ноябре</item>
+        <item>декабре</item>
+    </string-array>
     <string name="profile_change_password">Поменять пароль</string>
     <string name="profile_provider">Способ входа</string>
     <string name="profile_logout">Выйти из профиля</string>

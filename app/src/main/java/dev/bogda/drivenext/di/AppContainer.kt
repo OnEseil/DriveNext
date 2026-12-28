@@ -20,7 +20,7 @@ class AppContainer(context: Context) {
     }
 
     val carRepository: CarRepository by lazy {
-        SupabaseCarRepository(SupabaseClientProvider.client)
+        SupabaseCarRepository(SupabaseClientProvider.publicClient)
     }
 
     val authRepository: SupabaseAuthRepository by lazy {
